@@ -1,0 +1,31 @@
+name: CI-CD Pipeline
+
+# Trigger pipeline on every push to main branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout code from repo
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # Step 2: Simple build step (just a message)
+      - name: Build Step
+        run: echo "Build Successful 🚀"
+
+      # Step 3: Optional – you can run tests here
+      # - name: Run Tests
+      #   run: echo "Tests Passed ✅"
+
+      # Step 4: Send Slack notification
+      - name: Send Slack Notification
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data '{"text":"Build Successful 🎉"}' \
+          ${{ secrets.SLACK_WEBHOOK }}
